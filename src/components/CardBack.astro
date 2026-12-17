@@ -1,0 +1,61 @@
+---
+import { grimoire } from '../data/site';
+
+const { rebuild } = grimoire;
+---
+
+<article class="card">
+  <div class="frame">
+    <svg viewBox="0 0 200 220" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+        <path d="M100 8 188 58v104l-88 50-88-50V58z"></path>
+        <path d="M100 52 152 144H48z"></path>
+        <path d="M100 8v44M188 58l-88-6L12 58M188 58l-36 86 36 18M12 58l36 86-36 18M48 144l52 68 52-68"></path>
+      </g>
+    </svg>
+    <div class="label">
+      <h2>{rebuild.title}</h2>
+      <p>{rebuild.status}</p>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    padding: 0.8rem;
+    background: var(--red);
+    color: var(--gold);
+  }
+
+  .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 100%;
+    padding: 1.5rem;
+    border: 0.15rem solid currentColor;
+    border-radius: 0.6rem;
+    background:
+      radial-gradient(circle at 50% 40%, var(--red) 35%, transparent 75%),
+      repeating-linear-gradient(45deg, rgb(226 173 63 / 0.28) 0 1px, transparent 1px 1.1rem),
+      repeating-linear-gradient(-45deg, rgb(226 173 63 / 0.28) 0 1px, transparent 1px 1.1rem);
+  }
+
+  svg {
+    width: 58%;
+  }
+
+  .label {
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 2.3rem;
+  }
+
+  p {
+    color: var(--parchment);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import builder from '../assets/grimoire-2018.png';
+import decks from '../assets/grimoire-2018-decks.png';
+import home from '../assets/grimoire-2018-home.png';
+import { grimoire, growth, site } from '../data/site';
+import { url } from '../utils/url';
+
+const { captions, alts, code } = growth;
+const smaller = [
+  { src: decks, alt: alts.decks, caption: captions.decks },
+  { src: home, alt: alts.home, caption: captions.home },
+];
+---
+
+<div class="showcase">
+  <div class="wrap">
+    <header>
+      <a href={url()}>Back to {site.name}</a>
+      <h1>{growth.title}</h1>
+      <p class="dates">{grimoire.original.dates}</p>
+      <p class="intro">{growth.intro}</p>
+    </header>
+
+    <figure>
+      <Image
+        src={builder}
+        alt={alts.builder}
+        class="grimoire-art"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 80rem) 78rem, 100vw"
+        loading="eager"
+      />
+      <figcaption>{captions.builder}</figcaption>
+    </figure>
+
+    <div class="pair">
+      {
+        smaller.map((shot) => (
+          <figure>
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 48rem) 45vw, 100vw"
+            />
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <a href={code.href}>{code.label}</a>
+  </div>
+</div>
+
+<style>
+  .showcase {
+    padding-block: 2.5rem clamp(4rem, 8vw, 7rem);
+    background: radial-gradient(ellipse at 50% 30%, #453a30, var(--table) 70%);
+  }
+
+  h1 {
+    margin-top: 3rem;
+    font-size: clamp(3rem, 6vw, 5rem);
+  }
+
+  .dates {
+    margin-top: 0.75rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .intro {
+    max-width: 42rem;
+    margin-top: 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  figure {
+    margin-top: 2.5rem;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 0.6rem;
+    background: #0f0d0b;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .pair {
+    display: grid;
+    gap: 0 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .pair img {
+    aspect-ratio: 1371 / 873;
+    object-fit: cover;
+  }
+
+  @media (min-width: 48rem) {
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

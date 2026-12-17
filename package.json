@@ -1,44 +1,24 @@
 {
-  "name": "portfolio-site",
-  "version": "0.1.0",
+  "name": "portfolio",
+  "type": "module",
+  "version": "1.0.0",
   "private": true,
-  "homepage": "https://jhorton84.github.io/Portfolio/",
-  "dependencies": {
-    "axios": "^0.18.0",
-    "body-parser": "^1.18.3",
-    "dotenv": "^6.2.0",
-    "express": "^4.16.4",
-    "express-session": "^1.15.6",
-    "gh-pages": "^2.0.1",
-    "http-proxy-middleware": "^0.19.1",
-    "massive": "^5.7.5",
-    "react": "^16.8.2",
-    "react-dom": "^16.8.2",
-    "react-redux": "^6.0.0",
-    "react-router": "^4.3.1",
-    "react-router-dom": "^4.3.1",
-    "react-scripts": "2.1.5",
-    "react-slick": "^0.23.2",
-    "redux": "^4.0.1",
-    "redux-promise-middleware": "^6.1.0"
+  "engines": {
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "predeploy": "yarn run build",
-    "deploy": "gh-pages -d build"
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "@fontsource-variable/grenze-gotisch": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "astro": "^7.5.2"
   },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not ie <= 11",
-    "not op_mini all"
-  ]
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
 }
-
-

@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --table: #1b1714;
+  --parchment: #eee3cb;
+  --ink: #1d1712;
+  --gold: #e2ad3f;
+  --red: #7a1d1a;
+
+  /* Everything is sized in rem, so the whole page grows on large monitors. */
+  font-size: clamp(1rem, 0.75rem + 0.4vw, 1.4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--table);
+  color: var(--parchment);
+  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Grenze Gotisch Variable', Georgia, serif;
+  font-weight: 600;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 78rem);
+  margin-inline: auto;
+}
+
+/*
+ * Page transition: both pages give their deck builder image the same name, so the
+ * browser animates one into the other. Unsupported browsers just load the page.
+ */
+.grimoire-art {
+  view-transition-name: grimoire-art;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-group(grimoire-art) {
+  animation-duration: 0.5s;
+}
+
+/* The card crops the image, so fill the moving box instead of stretching. */
+::view-transition-old(grimoire-art),
+::view-transition-new(grimoire-art) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 8% 0;
+}

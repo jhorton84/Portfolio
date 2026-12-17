@@ -1,0 +1,65 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { oldSite } from '../data/site';
+
+// A glob import is allowed to match nothing, so the build works before the screenshot exists.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/portfolio-2019.png', {
+  eager: true,
+});
+const screenshot = Object.values(shots)[0]?.default;
+---
+
+<section aria-labelledby="old-site">
+  <div class:list={['wrap', { split: screenshot }]}>
+    <div>
+      <p class="dates">{oldSite.dates}</p>
+      <h2 id="old-site">{oldSite.title}</h2>
+      <p class="body">{oldSite.body}</p>
+    </div>
+    {
+      screenshot && (
+        <Image
+          src={screenshot}
+          alt={oldSite.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 48rem) 55vw, 100vw"
+        />
+      )
+    }
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .dates {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  h2 {
+    margin-block: 0.25rem 0.75rem;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .body {
+    max-width: 38rem;
+  }
+
+  img {
+    border: 0.5rem solid #0f0d0b;
+    border-radius: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .split {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 3rem;
+      align-items: center;
+    }
+  }
+</style>

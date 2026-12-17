@@ -1,0 +1,12 @@
+---
+// Files in src/pages become URLs. This one is /Portfolio/.
+import Table from '../components/Table.astro';
+import { site } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title={site.name} description={site.description}>
+  <main>
+    <Table />
+  </main>
+</Layout>

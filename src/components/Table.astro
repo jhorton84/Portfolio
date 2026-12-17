@@ -1,0 +1,129 @@
+---
+import { site } from '../data/site';
+import CardBack from './CardBack.astro';
+import CardFront from './CardFront.astro';
+---
+
+<div class="table">
+  <div class="wrap">
+    <header>
+      <h1>{site.name}</h1>
+      <p>{site.intro}</p>
+      <nav aria-label="Profiles">
+        {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </header>
+    <div class="cards">
+      <div class="slot"><CardFront /></div>
+      <div class="slot"><CardBack /></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .table {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: 4rem;
+    overflow: clip;
+    background: radial-gradient(ellipse at 68% 45%, #453a30, #1b1714 68%);
+  }
+
+  .table > .wrap {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.85;
+  }
+
+  header p {
+    max-width: 22rem;
+    margin-top: 1.5rem;
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  nav a {
+    padding: 0.65rem 1.3rem;
+    border-radius: 0.5rem;
+    background: var(--gold);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: var(--parchment);
+  }
+
+  .cards {
+    display: grid;
+    gap: 2rem;
+    justify-content: center;
+    grid-template-columns: minmax(0, 20rem);
+  }
+
+  .slot {
+    transition: transform 0.25s ease-out;
+  }
+
+  .slot:first-child {
+    transform: rotate(-3deg);
+  }
+
+  .slot:last-child {
+    transform: rotate(4deg);
+  }
+
+  .slot:hover {
+    transform: translateY(-0.6rem);
+  }
+
+  /* :global reaches the card inside each child component. */
+  .slot :global(.card) {
+    height: 100%;
+    aspect-ratio: 5 / 7;
+    overflow: hidden;
+    border: 0.5rem solid #0f0d0b;
+    border-radius: 1.2rem;
+    box-shadow: 0 1.8rem 3rem rgb(0 0 0 / 0.5);
+  }
+
+  @media (min-width: 40rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 21rem));
+    }
+
+    .slot:last-child {
+      margin-top: 2.5rem;
+      margin-bottom: -2.5rem;
+    }
+  }
+
+  @media (min-width: 70rem) {
+    .table > .wrap {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+    }
+
+    .cards {
+      justify-content: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slot {
+      transition: none;
+    }
+  }
+</style>
