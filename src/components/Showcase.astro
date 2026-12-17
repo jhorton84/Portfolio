@@ -27,8 +27,8 @@ const smaller = [
         src={builder}
         alt={alts.builder}
         class="grimoire-art"
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 80rem) 78rem, 100vw"
+        widths={[480, 800, 1200, 1566]}
+        sizes="(min-width: 1250px) 1200px, 100vw"
         loading="eager"
       />
       <figcaption>{captions.builder}</figcaption>
@@ -42,7 +42,7 @@ const smaller = [
               src={shot.src}
               alt={shot.alt}
               widths={[480, 800, 1200]}
-              sizes="(min-width: 48rem) 45vw, 100vw"
+              sizes="(min-width: 1250px) 600px, (min-width: 48rem) 50vw, 100vw"
             />
             <figcaption>{shot.caption}</figcaption>
           </figure>
@@ -83,8 +83,10 @@ const smaller = [
 
   img {
     width: 100%;
-    border-radius: 0.6rem;
+    border: 0.35rem solid #0f0d0b;
+    border-radius: 0.8rem;
     background: #0f0d0b;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45);
   }
 
   figcaption {

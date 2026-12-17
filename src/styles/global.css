@@ -59,6 +59,11 @@ a:focus-visible {
   margin-inline: auto;
 }
 
+/* The growth page uses a narrower column, so the 1,566px-wide screenshots never stretch. */
+.narrow .wrap {
+  width: min(100% - 2.5rem, 54rem);
+}
+
 /*
  * Page transition: both pages give their deck builder image the same name, so the
  * browser animates one into the other. Unsupported browsers just load the page.
