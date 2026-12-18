@@ -3,8 +3,7 @@ import { Image } from 'astro:assets';
 import builder from '../assets/grimoire-2018.png';
 import decks from '../assets/grimoire-2018-decks.png';
 import home from '../assets/grimoire-2018-home.png';
-import { grimoire, growth, site } from '../data/site';
-import { url } from '../utils/url';
+import { grimoire, growth } from '../data/site';
 
 const { captions, alts, code } = growth;
 const smaller = [
@@ -16,9 +15,8 @@ const smaller = [
 <div class="showcase">
   <div class="wrap">
     <header>
-      <a href={url()}>Back to {site.name}</a>
       <h1>{growth.title}</h1>
-      <p class="dates">{grimoire.original.dates}</p>
+      <p class="dates">{grimoire.dates}</p>
       <p class="intro">{growth.intro}</p>
     </header>
 
@@ -26,7 +24,6 @@ const smaller = [
       <Image
         src={builder}
         alt={alts.builder}
-        class="grimoire-art"
         widths={[480, 800, 1200, 1566]}
         sizes="(min-width: 1250px) 1200px, 100vw"
         loading="eager"
@@ -57,23 +54,23 @@ const smaller = [
 <style>
   .showcase {
     padding-block: 2.5rem clamp(4rem, 8vw, 7rem);
-    background: radial-gradient(ellipse at 50% 30%, #453a30, var(--table) 70%);
   }
 
   h1 {
-    margin-top: 3rem;
-    font-size: clamp(3rem, 6vw, 5rem);
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
   }
 
   .dates {
     margin-top: 0.75rem;
-    color: var(--gold);
+    color: var(--accent);
     font-weight: 600;
   }
 
   .intro {
     max-width: 42rem;
     margin-top: 0.75rem;
+    color: var(--muted);
     font-size: 1.2rem;
   }
 
@@ -83,14 +80,15 @@ const smaller = [
 
   img {
     width: 100%;
-    border: 0.35rem solid #0f0d0b;
-    border-radius: 0.8rem;
-    background: #0f0d0b;
-    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.45);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   figcaption {
     margin-top: 0.6rem;
+    color: var(--muted);
     font-size: 0.95rem;
   }
 

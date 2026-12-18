@@ -1,0 +1,169 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { url } from '../utils/url';
+
+interface Props {
+  title: string;
+  text: string;
+  tags: string[];
+  image: string;
+  alt: string;
+  page: { label: string; path: string };
+  links: { label: string; href: string }[];
+  /** Full width, screenshot beside the text: for a project shown on its own. */
+  featured?: boolean;
+}
+
+const { title, text, tags, image, alt, page, links, featured = false } = Astro.props;
+
+// Screenshots live in src/assets; a card names its file without the extension.
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/*.png', { eager: true });
+const shot = shots[`../assets/${image}.png`]?.default;
+---
+
+<article class:list={['card', { featured }]}>
+  {
+    shot && (
+      <Image
+        src={shot}
+        alt={alt}
+        widths={[480, 800, 1200]}
+        sizes={featured ? '(min-width: 48rem) 45rem, 100vw' : '(min-width: 64rem) 26rem, (min-width: 40rem) 50vw, 100vw'}
+      />
+    )
+  }
+  <div class="text">
+    <h3>
+      <a class="main" href={url(page.path)}>{title}</a>
+    </h3>
+    <p>{text}</p>
+    <ul class="tags" aria-label="Built with">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+    <p class="links">
+      <span class="cta" aria-hidden="true">{page.label} →</span>
+      {links.map((link) => <a class="extra" href={link.href}>{link.label}</a>)}
+    </p>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    transition: border-color 0.2s ease-out;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 0 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .main {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  /* The title's link covers the whole card, so clicking anywhere opens the project. */
+  .main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .text > p:first-of-type {
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    background: #134e4a;
+    color: #99f6e4;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .cta {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .card:hover .cta {
+    color: var(--accent-hover);
+  }
+
+  /* Extra links sit above the card-wide link, so they stay clickable on their own. */
+  .extra {
+    position: relative;
+  }
+
+  @media (min-width: 48rem) {
+    .featured {
+      flex-direction: row;
+    }
+
+    .featured img {
+      width: 58%;
+      flex: none;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .featured .text {
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .featured h3 {
+      font-size: 1.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+  }
+</style>

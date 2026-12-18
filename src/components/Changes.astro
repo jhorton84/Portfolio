@@ -32,16 +32,17 @@ import { changes } from '../data/site';
 <style>
   section {
     padding-block: clamp(4rem, 8vw, 7rem);
-    background: var(--parchment);
-    color: var(--ink);
+    border-block: 1px solid var(--line);
+    background: var(--surface);
   }
 
   h2 {
-    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    font-size: clamp(2rem, 4vw, 3rem);
   }
 
   .intro {
     margin-top: 0.75rem;
+    color: var(--muted);
     font-size: 1.2rem;
   }
 
@@ -53,22 +54,22 @@ import { changes } from '../data/site';
     display: grid;
     gap: 0.75rem 3rem;
     padding-block: 1.75rem;
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--line);
   }
 
   h3 {
-    font-size: 2rem;
+    font-size: 1.35rem;
   }
 
   span {
     display: block;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--red);
+    color: var(--accent);
   }
 
   .then {
-    color: #65584a;
+    color: var(--muted);
   }
 
   .now {

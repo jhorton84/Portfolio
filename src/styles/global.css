@@ -1,13 +1,27 @@
 :root {
   color-scheme: dark;
-  --table: #1b1714;
-  --parchment: #eee3cb;
-  --ink: #1d1712;
-  --gold: #e2ad3f;
-  --red: #7a1d1a;
+
+  /* The portfolio's own palette, named by role. The Grimoire keeps its separate look. */
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #334155;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --on-accent: #042f2e;
+  --shadow: 0 1.25rem 2.5rem rgb(2 6 23 / 0.5);
 
   /* Everything is sized in rem, so the whole page grows on large monitors. */
   font-size: clamp(1rem, 0.75rem + 0.4vw, 1.4rem);
+}
+
+/* No rubber-band bounce past the top or bottom on trackpads. Touchscreens keep it,
+   along with pull-to-refresh. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    overscroll-behavior-y: none;
+  }
 }
 
 *,
@@ -18,18 +32,18 @@
 }
 
 body {
-  background: var(--table);
-  color: var(--parchment);
-  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
-  line-height: 1.55;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
-  font-family: 'Grenze Gotisch Variable', Georgia, serif;
-  font-weight: 600;
-  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -44,13 +58,17 @@ img {
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
   font-weight: 600;
   text-underline-offset: 0.2em;
 }
 
+a:hover {
+  color: var(--accent-hover);
+}
+
 a:focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -64,28 +82,9 @@ a:focus-visible {
   width: min(100% - 2.5rem, 54rem);
 }
 
-/*
- * Page transition: both pages give their deck builder image the same name, so the
- * browser animates one into the other. Unsupported browsers just load the page.
- */
-.grimoire-art {
-  view-transition-name: grimoire-art;
-}
-
+/* Moving between the two pages cross-fades. Unsupported browsers just load the page. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
-}
-
-::view-transition-group(grimoire-art) {
-  animation-duration: 0.5s;
-}
-
-/* The card crops the image, so fill the moving box instead of stretching. */
-::view-transition-old(grimoire-art),
-::view-transition-new(grimoire-art) {
-  height: 100%;
-  object-fit: cover;
-  object-position: 8% 0;
 }

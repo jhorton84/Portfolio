@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+import { url } from '../utils/url';
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="name" href={url()}>{site.name}</a>
+    <nav aria-label="Main">
+      <a href={url('#work')}>Work</a>
+      {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Stays at the top while the page scrolls. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: rgb(15 23 42 / 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .name {
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+
+  nav a {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  nav a:hover,
+  .name:hover {
+    color: var(--accent);
+  }
+</style>

@@ -2,8 +2,10 @@
 
 export const site = {
   name: 'Justin Horton',
-  intro: 'I build web apps, and tools for tabletop games.',
-  description: 'Justin Horton builds web apps, and tools for tabletop games.',
+  // The headline, in two parts: the role, then a smaller line in teal.
+  role: 'Web developer',
+  tagline: 'with a passion for tabletop gaming.',
+  description: 'Justin Horton is a web developer with a passion for tabletop gaming.',
   links: [
     { label: 'GitHub', href: 'https://github.com/jhorton84' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/justin-horton13/' },
@@ -11,17 +13,23 @@ export const site = {
 };
 
 export const grimoire = {
-  original: {
-    title: 'The Grimoire',
-    dates: 'Dec 2018 – Mar 2019',
-    text: 'A Magic: The Gathering deck builder, and my first React app.',
-    cta: 'See the before and after',
-  },
-  rebuild: {
-    title: 'The rebuild',
-    status: 'In progress',
-  },
+  title: 'The Grimoire',
+  dates: 'Dec 2018 – Mar 2019',
 };
+
+// The cards under "Selected work". Add a project by adding an entry.
+export const projects = [
+  {
+    title: 'The Grimoire',
+    text: 'A Magic: The Gathering deck builder. My first React app, rebuilt seven years later.',
+    tags: ['React', 'TypeScript', 'Vite', 'Scryfall API'],
+    image: 'grimoire-2026',
+    alt: 'The Grimoire deck builder: card search results beside a deck panel.',
+    // Relative to the site, so the base path is added for it.
+    page: { label: 'See the before and after', path: 'grimoire/' },
+    links: [{ label: 'Open the app', href: 'https://jhorton84.github.io/grimoire/' }],
+  },
+];
 
 export const growth = {
   title: 'The Grimoire, before and after',
@@ -43,9 +51,22 @@ export const growth = {
   },
 };
 
+export const after = {
+  title: 'After: the rebuild',
+  dates: 'Dec 2026',
+  intro:
+    'I rebuilt The Grimoire from scratch: search with set and color filters, a deck panel with a mana curve, and deck-building tips. It runs entirely in your browser.',
+  caption: 'The rebuilt deck builder: search results on the left, your deck on the right',
+  alt: 'Filters for name, rules text, type, set and colors above a grid of card results, beside a parchment deck panel with a mana curve and a three-card deck.',
+  links: [
+    { label: 'Try the new Grimoire', href: 'https://jhorton84.github.io/grimoire/' },
+    { label: 'View the new code', href: 'https://github.com/jhorton84/grimoire' },
+  ],
+};
+
 export const changes = {
   title: 'Same app, seven years later',
-  intro: 'I’m building The Grimoire again from scratch. Here’s what I’m doing differently.',
+  intro: 'Here’s what I did differently.',
   rows: [
     {
       topic: 'Code',

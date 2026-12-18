@@ -1,8 +1,9 @@
 ---
 // The code between the --- fences runs at build time and never reaches the browser.
-import '@fontsource-variable/grenze-gotisch';
-import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { url } from '../utils/url';
 
 interface Props {
@@ -29,6 +30,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
   </head>
   <body>
+    <SiteHeader />
     <slot />
+    <SiteFooter />
   </body>
 </html>
