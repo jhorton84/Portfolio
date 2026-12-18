@@ -1,5 +1,6 @@
 ---
 // The file name is the route: this one is /Portfolio/grimoire/.
+import After from '../components/After.astro';
 import Changes from '../components/Changes.astro';
 import OldSite from '../components/OldSite.astro';
 import Showcase from '../components/Showcase.astro';
@@ -10,6 +11,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title={`${growth.title} | ${site.name}`} description={growth.intro}>
   <main class="narrow">
     <Showcase />
+    <After />
     <Changes />
     <OldSite />
   </main>
